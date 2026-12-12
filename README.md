@@ -2,7 +2,7 @@
 
 Busca e acompanhamento de estágios para estudantes de Ciência da Computação. Projeto Integrador de Engenharia de Software (CEUB, 2026/2, Opção B · Projeto pessoal).
 
-![CI](../../actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/G-Adjuto/Trabalho_EngSof/actions/workflows/ci.yml/badge.svg)
 
 ## O que faz
 

@@ -1,6 +1,10 @@
 # Modelagem do processo de negócio (BPMN)
 
-Notação: BPMN 2.0 (OMG, 2011). Arquivo do diagrama: [`processo-to-be.bpmn`](processo-to-be.bpmn). Abra no **Bizagi Modeler** (Arquivo → Importar → BPMN) ou em qualquer editor BPMN (por exemplo, bpmn.io). Exporte como PNG para os slides.
+Notação: BPMN 2.0 (OMG, 2011). Arquivos de cada diagrama, com raias (swimlanes): `processo-as-is` e `processo-to-be` em `.bpmn` (editável em qualquer editor BPMN 2.0, como bpmn.io, Camunda Modeler ou Bizagi), `.png`, `.pdf` e `.svg`.
+
+![AS-IS](processo-as-is.png)
+
+![TO-BE](processo-to-be.png)
 
 ## AS-IS: como o estudante busca estágio hoje
 

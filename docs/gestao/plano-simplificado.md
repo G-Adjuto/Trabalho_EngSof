@@ -21,7 +21,7 @@ O projeto é gerenciado de forma híbrida: marcos, EAP e caminho crítico para o
 | Marcos | M1 Iteração 1 (jornada e planejamento), M2 Iteração 2 (construção e qualidade), M3 Iteração 3 (entrega e sustentação), M4 Entrega final |
 | Premissas e restrições | Equipe de uma pessoa; Python, Flask e SQLite; GitHub gratuito; cerca de 2 sessões de trabalho de 3,5 h por dia; sem orçamento |
 | Riscos iniciais | Prazo curto; escopo crescente |
-| Patrocinador e GP | Patrocinador: prof. Uender Amaral. Gerente do projeto: o aluno **\[preencher nome\]** |
+| Patrocinador e GP | Patrocinador: prof. Uender Amaral. Gerente do projeto: o aluno Gabriel Siqueira |
 
 ### A02 · Registro de partes interessadas
 
@@ -218,8 +218,8 @@ O que repetir, o que evitar e o que mudar; a retrospectiva avalia o processo, n�
 | Evitar | Planejar sem ler o material oficial: a primeira versão do plano usou nomes de etapas e artefatos supostos | CRF-002 | Ler a rubrica e os slides antes de planejar |
 | Evitar | Confiar só na cobertura: 100% de cobertura e ainda 4 defeitos reais | DEF-001 a DEF-004 | Testar entradas inválidas, não só linhas executadas |
 | Mudar | Estimar antes de montar o cronograma: o esforço (17 sessões) supera a janela até a entrega | A04 e A05 | Estimar com PERT no início e já definir o corte de escopo |
-| Repetir | **\[preencher\]** |  |  |
-| Mudar | **\[preencher\]** |  |  |
+| Repetir | Registrar decisões em ADRs desde o início: cada escolha de arquitetura ficou justificada e rastreável | ADR-001 a ADR-004 | Escrever o ADR no mesmo PR da decisão |
+| Mudar | Validar o tipo dos dados de entrada na API desde a primeira versão, em vez de só presença e formato | DEF-001 a DEF-003 | Incluir entradas inválidas na definição de pronto |
 
 ### Quadro Kanban
 
