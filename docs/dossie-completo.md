@@ -70,21 +70,24 @@ O processo modelado é a busca e o acompanhamento de um estágio; o diagrama TO-
 
 Problemas: busca dispersa, sem filtros, acompanhamento manual e sujeito a esquecimento.
 
-**TO-BE: com o EstagioHub** (arquivo `docs/processo/processo-to-be.bpmn`, importável no Bizagi)
+**TO-BE: com o EstagioHub** (arquivos `docs/processo/processo-to-be.bpmn`, `.png` e `.pdf`, com raias Estudante, EstagioHub e Empresa)
 
-| ID | Elemento BPMN | Nome | Raia sugerida |
+| ID | Elemento BPMN | Nome | Raia |
 | --- | --- | --- | --- |
 | Início | Evento de início | Decide buscar estágio | Estudante |
-| T1 | Tarefa | Buscar vagas no EstagioHub | Estudante |
-| T2 | Tarefa | Aplicar filtros (área, cidade, modalidade, bolsa) | Estudante |
+| T1 | Tarefa | Buscar vagas e aplicar filtros | Estudante |
+| S1 | Tarefa | Listar vagas filtradas | EstagioHub |
 | G1 | Gateway exclusivo | Vaga interessante? Não volta a T1; sim segue | Estudante |
-| T3 | Tarefa | Registrar candidatura (status: interessado) | Sistema |
+| T3 | Tarefa | Registrar candidatura (interessado) | Estudante |
+| S2 | Tarefa | Salvar candidatura com status | EstagioHub |
 | T4 | Tarefa | Candidatar-se no canal da empresa | Estudante |
-| T5 | Tarefa | Atualizar etapa e anotações no quadro | Sistema |
-| G2 | Gateway exclusivo | Processo seletivo encerrado? Não volta a T5; sim segue | Estudante |
-| Fim | Evento de fim | Resultado registrado (aprovado ou reprovado) | Sistema |
+| C1 | Tarefa | Conduzir processo seletivo | Empresa |
+| T5 | Tarefa | Atualizar etapa e anotações | Estudante |
+| S3 | Tarefa | Atualizar quadro de candidaturas | EstagioHub |
+| G2 | Gateway exclusivo | Processo encerrado? Não volta a T5; sim segue | Estudante |
+| Fim | Evento de fim | Resultado registrado (aprovado ou reprovado) | Estudante |
 
-O arquivo `.bpmn` traz um processo único, sem raias; no Bizagi, arraste as tarefas da coluna "Sistema" para uma segunda raia.
+Os diagramas AS-IS e TO-BE têm raias e estão exportados em PNG e PDF.
 
 **Justificativa do modelo.** BPMN foi escolhida por ser a notação do curso, legível por quem não programa e suficiente para mostrar decisões (gateways) e laços de repetição. O TO-BE separa o que o estudante faz do que o sistema registra, o que alimenta os requisitos RF02, RF03, RF05, RF06 e RF08.
 
@@ -94,7 +97,7 @@ O arquivo `.bpmn` traz um processo único, sem raias; no Bizagi, arraste as tare
 | Candidaturas esquecidas | Registro com status | RF05, RF06 |
 | Sem visão do funil | Quadro por etapa | RF08 |
 
-**Para entregar:** abra o `.bpmn` no Bizagi (ou em bpmn.io), confira o layout, exporte PNG e PDF e salve em `docs/processo/`. **\[preencher\]** link do arquivo no repositório.
+**Entregues:** `processo-as-is` e `processo-to-be` em `.bpmn`, `.png`, `.pdf` e `.svg`, em `docs/processo/`.
 
 ## U3 · Requisitos: MoSCoW, histórias e backlog
 
@@ -305,9 +308,9 @@ pytest && flask --app wsgi run
 | `docs/B10-readme` | B10 | `docs: README e roteiro de execução` |
 | `release/B11-v1.0.0` | B11 | `docs: changelog e notas da release v1.0.0` |
 
-O código já existe no pacote entregue; o histórico de versionamento, porém, precisa ser real. Inicie o repositório, faça um commit por grupo de arquivos na ordem acima, cada um em sua branch e pull request, e deixe o Git registrar a data de cada commit. Não altere datas: o professor avalia o histórico verdadeiro.
+Na entrega, os itens foram agrupados em oito pull requests mesclados (#31 a #38), todos no repositório: documentação de processo e requisitos, projeto e ADRs, MVP (B01 a B08), testes e pipeline (B09), correção do pipeline (DEF-005), correção dos defeitos DEF-001 a DEF-004, e gestão e entrega (B10).
 
-Evidências do critério 4: link do repositório, histórico de commits, lista de PRs mesclados e um terceiro rodando o README sem ajuda. **\[preencher\]** link do repositório.
+Evidências do critério 4: link do repositório, histórico de commits, lista de PRs mesclados e um terceiro rodando o README sem ajuda. Repositório: https://github.com/G-Adjuto/Trabalho_EngSof
 
 ## U6 · Testes: pytest e GitHub Actions
 
@@ -427,7 +430,7 @@ O projeto é gerenciado de forma híbrida: marcos, EAP e caminho crítico para o
 | Marcos | M1 Iteração 1 (jornada e planejamento), M2 Iteração 2 (construção e qualidade), M3 Iteração 3 (entrega e sustentação), M4 Entrega final |
 | Premissas e restrições | Equipe de uma pessoa; Python, Flask e SQLite; GitHub gratuito; cerca de 2 sessões de trabalho de 3,5 h por dia; sem orçamento |
 | Riscos iniciais | Prazo curto; escopo crescente |
-| Patrocinador e GP | Patrocinador: prof. Uender Amaral. Gerente do projeto: o aluno **\[preencher nome\]** |
+| Patrocinador e GP | Patrocinador: prof. Uender Amaral. Gerente do projeto: o aluno Gabriel Siqueira |
 
 ### A02 · Registro de partes interessadas
 
@@ -624,8 +627,8 @@ O que repetir, o que evitar e o que mudar; a retrospectiva avalia o processo, n�
 | Evitar | Planejar sem ler o material oficial: a primeira versão do plano usou nomes de etapas e artefatos supostos | CRF-002 | Ler a rubrica e os slides antes de planejar |
 | Evitar | Confiar só na cobertura: 100% de cobertura e ainda 4 defeitos reais | DEF-001 a DEF-004 | Testar entradas inválidas, não só linhas executadas |
 | Mudar | Estimar antes de montar o cronograma: o esforço (17 sessões) supera a janela até a entrega | A04 e A05 | Estimar com PERT no início e já definir o corte de escopo |
-| Repetir | **\[preencher\]** |  |  |
-| Mudar | **\[preencher\]** |  |  |
+| Repetir | Registrar decisões em ADRs desde o início: cada escolha de arquitetura ficou justificada e rastreável | ADR-001 a ADR-004 | Escrever o ADR no mesmo PR da decisão |
+| Mudar | Validar o tipo dos dados de entrada na API desde a primeira versão, em vez de só presença e formato | DEF-001 a DEF-003 | Incluir entradas inválidas na definição de pronto |
 
 ### Quadro Kanban
 
@@ -673,12 +676,12 @@ Cada etapa deixa uma evidência ligada à seguinte. A coluna de data real é a p
 
 | Etapa | Nome (Ciclo 1) | Ferramentas | Artefato | Evidência | Data planejada | Data real | Liga com |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| U1 | Visão geral: problema e qualidade | — | Problema, visão, atributos de qualidade | `docs/requisitos/problema-e-visao.md` | 06/12 | **\[preencher\]** | U2 |
-| U2 | Processos | Bizagi | BPMN AS-IS e TO-BE | `docs/processo/` | 07/12 | **\[preencher\]** | U3 |
-| U3 | Requisitos | Miro, Trello | Requisitos, MoSCoW, histórias, backlog | `docs/requisitos/` | 07/12 | **\[preencher\]** | U4 |
-| U4 | Projeto | Arquitetura, UML | Arquitetura, dados, UML, protótipo, ADRs | `docs/projeto/`, `docs/adrs/` | 08/12 | **\[preencher\]** | U5 |
-| U5 | Implementação | Ambiente, Git e GitHub | Repositório, branches, PRs, MVP | Histórico do GitHub | 09/12 | **\[preencher\]** | U6 |
-| U6 | Testes | pytest, GitHub Actions | Suíte, pipeline, issues de defeito | `tests/`, `ci.yml` | 10/12 | **\[preencher\]** | U7 |
+| U1 | Visão geral: problema e qualidade | — | Problema, visão, atributos de qualidade | `docs/requisitos/problema-e-visao.md` | 06/12 | 11/12 (PR #31) | U2 |
+| U2 | Processos | Editor BPMN 2.0 | BPMN AS-IS e TO-BE | `docs/processo/` | 07/12 | 11/12 (PR #31) | U3 |
+| U3 | Requisitos | Miro, Trello | Requisitos, MoSCoW, histórias, backlog | `docs/requisitos/` | 07/12 | 11/12 (PR #31) | U4 |
+| U4 | Projeto | Arquitetura, UML | Arquitetura, dados, UML, protótipo, ADRs | `docs/projeto/`, `docs/adrs/` | 08/12 | 11/12 (PR #32) | U5 |
+| U5 | Implementação | Ambiente, Git e GitHub | Repositório, branches, PRs, MVP | Histórico do GitHub | 09/12 | 11/12 (PR #33) | U6 |
+| U6 | Testes | pytest, GitHub Actions | Suíte, pipeline, issues de defeito | `tests/`, `ci.yml` | 10/12 | 11/12 (PRs #34, #36 e #37) | U7 |
 | U7 | Sustentação | Release, ADR | Release, README, roteiro de retomada | Tag `v1.0.0`, `docs/entrega/` | 11/12 | **\[preencher\]** | Gerenciamento |
 
 O Ciclo 2 (gerenciar, entregar e defender) corre em paralelo: A01 a A12 de 06/12 a 12/12, três iterações e a entrega final.
