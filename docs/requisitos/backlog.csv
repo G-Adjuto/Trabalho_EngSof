@@ -1,0 +1,16 @@
+id,titulo,requisito,moscow,pontos,iteracao,status
+B01,Cadastrar vaga com validações,RF01,Must,3,2,Concluído
+B02,Listar vagas e busca por texto,RF02,Must,3,2,Concluído
+B03,Filtros combinados de vagas,RF03,Must,3,2,Concluído
+B04,Registrar candidatura,RF05,Must,2,2,Concluído
+B05,Mover candidatura entre etapas,RF06,Must,2,2,Concluído
+B06,Favoritar e desfavoritar vagas,RF04,Should,2,2,Concluído
+B07,Anotações na candidatura,RF07,Should,1,2,Concluído
+B08,Quadro de candidaturas na página inicial,RF08,Should,3,2,Concluído
+B09,Pipeline de testes com cobertura mínima,RNF03,Must,2,2,Concluído
+B10,README e execução local,RNF01,Must,1,3,Concluído
+B11,Release v1.0.0 e documentação de retomada,—,Must,2,3,Concluído
+B12,Contas de usuário e login,RF09,Could,8,Backlog,Não iniciado
+B13,Lembretes de prazo por e-mail,RF10,Could,5,Backlog,Não iniciado
+B14,Importação automática de vagas,RF11,Won't,13,Backlog,Não iniciado
+B15,Painel de métricas do funil,RF12,Won't,5,Backlog,Não iniciado
