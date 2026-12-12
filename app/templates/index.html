@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EstagioHub</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+    h1 { margin-bottom: .25rem; }
+    form.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+    input, select, button { padding: .45rem .6rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    button { background: #1d4ed8; color: #fff; border-color: #1d4ed8; cursor: pointer; }
+    .vaga { border: 1px solid #e2e8f0; border-radius: 8px; padding: .75rem 1rem; margin-bottom: .6rem; }
+    .vaga small { color: #64748b; }
+    .acoes { margin-top: .5rem; display: flex; gap: .5rem; }
+    .acoes button.sec { background: #fff; color: #1d4ed8; }
+    .kanban { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+    .coluna { background: #f1f5f9; border-radius: 8px; padding: .5rem; min-height: 80px; font-size: .9rem; }
+    .coluna h3 { font-size: .85rem; text-transform: capitalize; margin: 0 0 .4rem; }
+  </style>
+</head>
+<body>
+  <h1>EstagioHub</h1>
+  <p>Busque vagas de estágio em Computação e acompanhe suas candidaturas.</p>
+
+  <form class="filtros" id="filtros">
+    <input name="q" placeholder="Buscar por título, empresa ou descrição">
+    <input name="area" placeholder="Área">
+    <input name="cidade" placeholder="Cidade">
+    <select name="modalidade">
+      <option value="">Qualquer modalidade</option>
+      <option>presencial</option><option>hibrido</option><option>remoto</option>
+    </select>
+    <input name="remuneracao_min" type="number" min="0" placeholder="Bolsa mínima">
+    <button type="submit">Buscar</button>
+  </form>
+
+  <section id="vagas"></section>
+
+  <h2>Minhas candidaturas</h2>
+  <section class="kanban" id="kanban">
+    {% for s in status %}
+    <div class="coluna" data-status="{{ s }}"><h3>{{ s }}</h3></div>
+    {% endfor %}
+  </section>
+
+  <script>
+    const STATUS = {{ status | tojson }};
+    const el = (tag, props = {}, ...filhos) => {
+      const n = Object.assign(document.createElement(tag), props);
+      filhos.forEach(f => n.append(f));
+      return n;
+    };
+
+    async function carregarVagas(params = "") {
+      const vagas = await (await fetch("/api/vagas?" + params)).json();
+      const alvo = document.getElementById("vagas");
+      alvo.replaceChildren();
+      if (!vagas.length) alvo.append(el("p", {}, "Nenhuma vaga encontrada."));
+      vagas.forEach(v => {
+        const card = el("div", { className: "vaga" },
+          el("strong", {}, `${v.titulo} · ${v.empresa}`), el("br"),
+          el("small", {}, `${v.area} · ${v.modalidade} · ${v.cidade} · R$ ${v.remuneracao.toFixed(2)}`),
+          el("p", {}, v.descricao));
+        const fav = el("button", { className: "sec", type: "button" }, "Favoritar");
+        fav.onclick = () => fetch(`/api/favoritos/${v.id}`, { method: "POST" });
+        const cand = el("button", { type: "button" }, "Acompanhar candidatura");
+        cand.onclick = async () => {
+          await fetch("/api/candidaturas", { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ vaga_id: v.id }) });
+          carregarKanban();
+        };
+        card.append(el("div", { className: "acoes" }, fav, cand));
+        alvo.append(card);
+      });
+    }
+
+    async function carregarKanban() {
+      const lista = await (await fetch("/api/candidaturas")).json();
+      document.querySelectorAll(".coluna").forEach(c => c.querySelectorAll(".item").forEach(i => i.remove()));
+      lista.forEach(c => {
+        const sel = el("select", {});
+        STATUS.forEach(s => sel.append(el("option", { value: s, selected: s === c.status }, s)));
+        sel.onchange = async () => {
+          await fetch(`/api/candidaturas/${c.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: sel.value }) });
+          carregarKanban();
+        };
+        const item = el("div", { className: "item" }, el("div", {}, `${c.titulo} (${c.empresa})`), sel);
+        document.querySelector(`.coluna[data-status="${c.status}"]`).append(item);
+      });
+    }
+
+    document.getElementById("filtros").onsubmit = e => {
+      e.preventDefault();
+      const p = new URLSearchParams(new FormData(e.target));
+      [...p.keys()].forEach(k => !p.get(k) && p.delete(k));
+      carregarVagas(p.toString());
+    };
+    carregarVagas();
+    carregarKanban();
+  </script>
+</body>
+</html>
