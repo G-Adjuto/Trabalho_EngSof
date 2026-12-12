@@ -1,4 +1,6 @@
 """Rotas HTTP (API JSON e página inicial)."""
+import math
+
 from flask import Blueprint, jsonify, render_template, request
 
 from .db import get_db
@@ -32,6 +34,11 @@ def saude():
 def criar_vaga():
     dados = request.get_json(silent=True) or {}
     obrigatorios = ["titulo", "empresa", "area", "modalidade", "cidade"]
+    if not isinstance(dados, dict):
+        return erro("Corpo da requisição deve ser um objeto JSON")
+    textos = ["titulo", "empresa", "area", "modalidade", "cidade"]
+    if any(c in dados and not isinstance(dados[c], str) for c in textos):
+        return erro("Os campos de texto devem ser strings")
     faltando = [c for c in obrigatorios if not str(dados.get(c, "")).strip()]
     if faltando:
         return erro(f"Campos obrigatórios ausentes: {', '.join(faltando)}")
@@ -41,6 +48,8 @@ def criar_vaga():
         remuneracao = float(dados.get("remuneracao", 0))
     except (TypeError, ValueError):
         return erro("Remuneração deve ser numérica")
+    if not math.isfinite(remuneracao):
+        return erro("Remuneração deve ser um número finito")
     if remuneracao < 0:
         return erro("Remuneração não pode ser negativa")
 
@@ -104,6 +113,16 @@ def detalhar_vaga(vaga_id):
     return jsonify(vaga)
 
 
+@bp.delete("/api/vagas/<int:vaga_id>")
+def excluir_vaga(vaga_id):
+    if not vaga_existe(vaga_id):
+        return erro("Vaga não encontrada", 404)
+    db = get_db()
+    db.execute("DELETE FROM vagas WHERE id = ?", (vaga_id,))
+    db.commit()
+    return "", 204
+
+
 # ---------- Favoritos (RF04) ----------
 @bp.post("/api/favoritos/<int:vaga_id>")
 def favoritar(vaga_id):
@@ -136,7 +155,7 @@ def listar_favoritos():
 def criar_candidatura():
     dados = request.get_json(silent=True) or {}
     vaga_id = dados.get("vaga_id")
-    if not isinstance(vaga_id, int):
+    if type(vaga_id) is not int:
         return erro("vaga_id é obrigatório e deve ser inteiro")
     if not vaga_existe(vaga_id):
         return erro("Vaga não encontrada", 404)
