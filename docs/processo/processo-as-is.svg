@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect width="100%%" height="100%%" fill="#ffffff"/>
+<text x="10" y="30" font-size="20" font-weight="bold" fill="#1f2937">Busca e acompanhamento de estágio (AS-IS, situação atual)</text>
+<g transform="translate(0,50)">
+<rect x="0" y="0" width="1600" height="410" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<rect x="0" y="0" width="30" height="410" fill="#e5e7eb" stroke="#333" stroke-width="1.5"/>
+<text transform="translate(19,205) rotate(-90)" text-anchor="middle" font-size="13" font-weight="bold">Busca e acompanhamento de estágio</text>
+<rect x="30" y="0" width="1570" height="260" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="30" y="0" width="30" height="260" fill="#fef9c3" stroke="#333" stroke-width="1.2"/>
+<text transform="translate(50,130) rotate(-90)" text-anchor="middle" font-size="12" font-weight="bold">Estudante</text>
+<rect x="30" y="260" width="1570" height="150" fill="#fff" stroke="#333" stroke-width="1.2"/>
+<rect x="30" y="260" width="30" height="150" fill="#dbeafe" stroke="#333" stroke-width="1.2"/>
+<text transform="translate(50,335) rotate(-90)" text-anchor="middle" font-size="12" font-weight="bold">Empresa (canais)</text>
+<path d="M168,65 L240,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M360,65 L390,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M510,65 L575,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M625,65 L690,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="631" y="57" font-size="12" font-weight="bold" fill="#b45309" text-anchor="start">Sim</text>
+<path d="M600,40 L600,16 L300,16 L300,29" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="606" y="32" font-size="12" font-weight="bold" fill="#b45309" text-anchor="start">Não</text>
+<path d="M810,65 L825,65 L825,335 L840,335" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M960,335 L975,335 L975,65 L990,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M1110,65 L1175,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M1200,90 L1200,177" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1208" y="130" font-size="12" font-weight="bold" fill="#b45309" text-anchor="start">Não</text>
+<path d="M1225,65 L1290,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="1231" y="57" font-size="12" font-weight="bold" fill="#b45309" text-anchor="start">Sim</text>
+<path d="M1410,65 L1482,65" fill="none" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<circle cx="150" cy="65" r="18" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+<text x="150" y="99" font-size="12" text-anchor="middle">Decide buscar estágio</text>
+<rect x="240" y="29" width="120" height="72" rx="10" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<text x="300" y="54" font-size="12" text-anchor="middle">Procurar vagas em</text>
+<text x="300" y="69" font-size="12" text-anchor="middle">vários sites e</text>
+<text x="300" y="84" font-size="12" text-anchor="middle">grupos</text>
+<rect x="390" y="29" width="120" height="72" rx="10" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<text x="450" y="54" font-size="12" text-anchor="middle">Comparar vagas em</text>
+<text x="450" y="69" font-size="12" text-anchor="middle">notas ou de</text>
+<text x="450" y="84" font-size="12" text-anchor="middle">memória</text>
+<polygon points="600,40 625,65 600,90 575,65" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+<path d="M592,57 L608,73 M592,73 L608,57" stroke="#92400e" stroke-width="3"/>
+<text x="600" y="106" font-size="12" text-anchor="middle">Vaga interessante?</text>
+<rect x="690" y="29" width="120" height="72" rx="10" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<text x="750" y="61.5" font-size="12" text-anchor="middle">Candidatar-se no</text>
+<text x="750" y="76.5" font-size="12" text-anchor="middle">canal da empresa</text>
+<rect x="840" y="299" width="120" height="72" rx="10" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<text x="900" y="331.5" font-size="12" text-anchor="middle">Receber</text>
+<text x="900" y="346.5" font-size="12" text-anchor="middle">candidatura</text>
+<rect x="990" y="29" width="120" height="72" rx="10" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<text x="1050" y="61.5" font-size="12" text-anchor="middle">Anotar em planilha</text>
+<text x="1050" y="76.5" font-size="12" text-anchor="middle">ou esquecer</text>
+<polygon points="1200,40 1225,65 1200,90 1175,65" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+<path d="M1192,57 L1208,73 M1192,73 L1208,57" stroke="#92400e" stroke-width="3"/>
+<text x="1200" y="32" font-size="12" text-anchor="middle">Lembra de acompanhar?</text>
+<circle cx="1200" cy="195" r="18" fill="#fee2e2" stroke="#991b1b" stroke-width="4"/>
+<text x="1200" y="229" font-size="12" text-anchor="middle">Perde prazo ou</text>
+<text x="1200" y="243" font-size="12" text-anchor="middle">retorno</text>
+<rect x="1290" y="29" width="120" height="72" rx="10" fill="#fff" stroke="#1f2937" stroke-width="1.8"/>
+<text x="1350" y="61.5" font-size="12" text-anchor="middle">Atualizar planilha</text>
+<text x="1350" y="76.5" font-size="12" text-anchor="middle">manualmente</text>
+<circle cx="1500" cy="65" r="18" fill="#fee2e2" stroke="#991b1b" stroke-width="4"/>
+<text x="1500" y="99" font-size="12" text-anchor="middle">Acompanhamento manual</text>
+<text x="1500" y="113" font-size="12" text-anchor="middle">concluído</text>
+</g></svg>
