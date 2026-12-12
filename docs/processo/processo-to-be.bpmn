@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_to-be" targetNamespace="http://estagiohub.example/bpmn">
+  <collaboration id="Collab_to-be"><participant id="Part_to-be" name="Busca e acompanhamento de estágio (TO-BE, com o EstagioHub)" processRef="Proc_to-be"/></collaboration>
+  <process id="Proc_to-be" name="Busca e acompanhamento de estágio (TO-BE, com o EstagioHub)" isExecutable="false">
+    <laneSet id="LaneSet_to-be">
+      <lane id="L_E" name="Estudante">
+        <flowNodeRef>Inicio</flowNodeRef>
+        <flowNodeRef>T1</flowNodeRef>
+        <flowNodeRef>G1</flowNodeRef>
+        <flowNodeRef>T3</flowNodeRef>
+        <flowNodeRef>T4</flowNodeRef>
+        <flowNodeRef>T5</flowNodeRef>
+        <flowNodeRef>G2</flowNodeRef>
+        <flowNodeRef>Fim</flowNodeRef>
+      </lane>
+      <lane id="L_S" name="EstagioHub (sistema)">
+        <flowNodeRef>S1</flowNodeRef>
+        <flowNodeRef>S2</flowNodeRef>
+        <flowNodeRef>S3</flowNodeRef>
+      </lane>
+      <lane id="L_C" name="Empresa">
+        <flowNodeRef>C1</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Inicio" name="Decide buscar estágio">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <task id="T1" name="Buscar vagas e aplicar filtros">
+      <incoming>f1</incoming>
+      <incoming>f5</incoming>
+      <outgoing>f2</outgoing>
+    </task>
+    <task id="S1" name="Listar vagas filtradas">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </task>
+    <exclusiveGateway id="G1" name="Vaga interessante?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f5</outgoing>
+    </exclusiveGateway>
+    <task id="T3" name="Registrar candidatura (interessado)">
+      <incoming>f4</incoming>
+      <outgoing>f6</outgoing>
+    </task>
+    <task id="S2" name="Salvar candidatura com status">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+    </task>
+    <task id="T4" name="Candidatar-se no canal da empresa">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+    </task>
+    <task id="C1" name="Conduzir processo seletivo">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+    </task>
+    <task id="T5" name="Atualizar etapa e anotações">
+      <incoming>f9</incoming>
+      <incoming>f13</incoming>
+      <outgoing>f10</outgoing>
+    </task>
+    <task id="S3" name="Atualizar quadro de candidaturas">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </task>
+    <exclusiveGateway id="G2" name="Processo encerrado?">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+      <outgoing>f13</outgoing>
+    </exclusiveGateway>
+    <endEvent id="Fim" name="Resultado registrado (aprovado ou reprovado)">
+      <incoming>f12</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="Inicio" targetRef="T1"/>
+    <sequenceFlow id="f2" sourceRef="T1" targetRef="S1"/>
+    <sequenceFlow id="f3" sourceRef="S1" targetRef="G1"/>
+    <sequenceFlow id="f4" name="Sim" sourceRef="G1" targetRef="T3"/>
+    <sequenceFlow id="f5" name="Não" sourceRef="G1" targetRef="T1"/>
+    <sequenceFlow id="f6" sourceRef="T3" targetRef="S2"/>
+    <sequenceFlow id="f7" sourceRef="S2" targetRef="T4"/>
+    <sequenceFlow id="f8" sourceRef="T4" targetRef="C1"/>
+    <sequenceFlow id="f9" sourceRef="C1" targetRef="T5"/>
+    <sequenceFlow id="f10" sourceRef="T5" targetRef="S3"/>
+    <sequenceFlow id="f11" sourceRef="S3" targetRef="G2"/>
+    <sequenceFlow id="f12" name="Sim" sourceRef="G2" targetRef="Fim"/>
+    <sequenceFlow id="f13" name="Não" sourceRef="G2" targetRef="T5"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diag_to-be"><bpmndi:BPMNPlane id="Plane_to-be" bpmnElement="Collab_to-be">
+    <bpmndi:BPMNShape id="Sh_Part_to-be" bpmnElement="Part_to-be" isHorizontal="true"><dc:Bounds x="0" y="0" width="1900" height="450"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_L_E" bpmnElement="L_E" isHorizontal="true"><dc:Bounds x="30" y="0" width="1870" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_L_S" bpmnElement="L_S" isHorizontal="true"><dc:Bounds x="30" y="150" width="1870" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_L_C" bpmnElement="L_C" isHorizontal="true"><dc:Bounds x="30" y="300" width="1870" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_Inicio" bpmnElement="Inicio"><dc:Bounds x="132" y="57" width="36" height="36"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="85" y="97" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T1" bpmnElement="T1"><dc:Bounds x="240" y="39" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_S1" bpmnElement="S1"><dc:Bounds x="390" y="189" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_G1" bpmnElement="G1" isMarkerVisible="true"><dc:Bounds x="575" y="50" width="50" height="50"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="535" y="104" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T3" bpmnElement="T3"><dc:Bounds x="690" y="39" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_S2" bpmnElement="S2"><dc:Bounds x="840" y="189" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T4" bpmnElement="T4"><dc:Bounds x="990" y="39" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_C1" bpmnElement="C1"><dc:Bounds x="1140" y="339" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T5" bpmnElement="T5"><dc:Bounds x="1290" y="39" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_S3" bpmnElement="S3"><dc:Bounds x="1440" y="189" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_G2" bpmnElement="G2" isMarkerVisible="true"><dc:Bounds x="1625" y="50" width="50" height="50"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="1585" y="104" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_Fim" bpmnElement="Fim"><dc:Bounds x="1782" y="57" width="36" height="36"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="1735" y="97" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Ed_f1" bpmnElement="f1">
+      <di:waypoint x="168" y="75"/>
+      <di:waypoint x="240" y="75"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f2" bpmnElement="f2">
+      <di:waypoint x="360" y="75"/>
+      <di:waypoint x="375" y="75"/>
+      <di:waypoint x="375" y="225"/>
+      <di:waypoint x="390" y="225"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f3" bpmnElement="f3">
+      <di:waypoint x="510" y="225"/>
+      <di:waypoint x="542.5" y="225"/>
+      <di:waypoint x="542.5" y="75"/>
+      <di:waypoint x="575" y="75"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f4" bpmnElement="f4">
+      <di:waypoint x="625" y="75"/>
+      <di:waypoint x="690" y="75"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f5" bpmnElement="f5">
+      <di:waypoint x="600" y="50"/>
+      <di:waypoint x="600" y="16"/>
+      <di:waypoint x="300" y="16"/>
+      <di:waypoint x="300" y="39"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f6" bpmnElement="f6">
+      <di:waypoint x="810" y="75"/>
+      <di:waypoint x="825" y="75"/>
+      <di:waypoint x="825" y="225"/>
+      <di:waypoint x="840" y="225"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f7" bpmnElement="f7">
+      <di:waypoint x="960" y="225"/>
+      <di:waypoint x="975" y="225"/>
+      <di:waypoint x="975" y="75"/>
+      <di:waypoint x="990" y="75"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f8" bpmnElement="f8">
+      <di:waypoint x="1110" y="75"/>
+      <di:waypoint x="1125" y="75"/>
+      <di:waypoint x="1125" y="375"/>
+      <di:waypoint x="1140" y="375"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f9" bpmnElement="f9">
+      <di:waypoint x="1260" y="375"/>
+      <di:waypoint x="1275" y="375"/>
+      <di:waypoint x="1275" y="75"/>
+      <di:waypoint x="1290" y="75"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f10" bpmnElement="f10">
+      <di:waypoint x="1410" y="75"/>
+      <di:waypoint x="1425" y="75"/>
+      <di:waypoint x="1425" y="225"/>
+      <di:waypoint x="1440" y="225"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f11" bpmnElement="f11">
+      <di:waypoint x="1560" y="225"/>
+      <di:waypoint x="1592.5" y="225"/>
+      <di:waypoint x="1592.5" y="75"/>
+      <di:waypoint x="1625" y="75"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f12" bpmnElement="f12">
+      <di:waypoint x="1675" y="75"/>
+      <di:waypoint x="1782" y="75"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f13" bpmnElement="f13">
+      <di:waypoint x="1650" y="50"/>
+      <di:waypoint x="1650" y="16"/>
+      <di:waypoint x="1350" y="16"/>
+      <di:waypoint x="1350" y="39"/>
+    </bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>

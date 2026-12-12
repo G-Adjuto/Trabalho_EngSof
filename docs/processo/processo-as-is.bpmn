@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Defs_as-is" targetNamespace="http://estagiohub.example/bpmn">
+  <collaboration id="Collab_as-is"><participant id="Part_as-is" name="Busca e acompanhamento de estágio (AS-IS, situação atual)" processRef="Proc_as-is"/></collaboration>
+  <process id="Proc_as-is" name="Busca e acompanhamento de estágio (AS-IS, situação atual)" isExecutable="false">
+    <laneSet id="LaneSet_as-is">
+      <lane id="L_E" name="Estudante">
+        <flowNodeRef>Inicio</flowNodeRef>
+        <flowNodeRef>T1</flowNodeRef>
+        <flowNodeRef>T2</flowNodeRef>
+        <flowNodeRef>G1</flowNodeRef>
+        <flowNodeRef>T3</flowNodeRef>
+        <flowNodeRef>T4</flowNodeRef>
+        <flowNodeRef>G2</flowNodeRef>
+        <flowNodeRef>Perde</flowNodeRef>
+        <flowNodeRef>T5</flowNodeRef>
+        <flowNodeRef>Fim</flowNodeRef>
+      </lane>
+      <lane id="L_C" name="Empresa (canais)">
+        <flowNodeRef>C1</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="Inicio" name="Decide buscar estágio">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <task id="T1" name="Procurar vagas em vários sites e grupos">
+      <incoming>f1</incoming>
+      <incoming>f5</incoming>
+      <outgoing>f2</outgoing>
+    </task>
+    <task id="T2" name="Comparar vagas em notas ou de memória">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </task>
+    <exclusiveGateway id="G1" name="Vaga interessante?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f5</outgoing>
+    </exclusiveGateway>
+    <task id="T3" name="Candidatar-se no canal da empresa">
+      <incoming>f4</incoming>
+      <outgoing>f6</outgoing>
+    </task>
+    <task id="C1" name="Receber candidatura">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+    </task>
+    <task id="T4" name="Anotar em planilha ou esquecer">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+    </task>
+    <exclusiveGateway id="G2" name="Lembra de acompanhar?">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+      <outgoing>f10</outgoing>
+    </exclusiveGateway>
+    <endEvent id="Perde" name="Perde prazo ou retorno">
+      <incoming>f9</incoming>
+    </endEvent>
+    <task id="T5" name="Atualizar planilha manualmente">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </task>
+    <endEvent id="Fim" name="Acompanhamento manual concluído">
+      <incoming>f11</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="Inicio" targetRef="T1"/>
+    <sequenceFlow id="f2" sourceRef="T1" targetRef="T2"/>
+    <sequenceFlow id="f3" sourceRef="T2" targetRef="G1"/>
+    <sequenceFlow id="f4" name="Sim" sourceRef="G1" targetRef="T3"/>
+    <sequenceFlow id="f5" name="Não" sourceRef="G1" targetRef="T1"/>
+    <sequenceFlow id="f6" sourceRef="T3" targetRef="C1"/>
+    <sequenceFlow id="f7" sourceRef="C1" targetRef="T4"/>
+    <sequenceFlow id="f8" sourceRef="T4" targetRef="G2"/>
+    <sequenceFlow id="f9" name="Não" sourceRef="G2" targetRef="Perde"/>
+    <sequenceFlow id="f10" name="Sim" sourceRef="G2" targetRef="T5"/>
+    <sequenceFlow id="f11" sourceRef="T5" targetRef="Fim"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diag_as-is"><bpmndi:BPMNPlane id="Plane_as-is" bpmnElement="Collab_as-is">
+    <bpmndi:BPMNShape id="Sh_Part_as-is" bpmnElement="Part_as-is" isHorizontal="true"><dc:Bounds x="0" y="0" width="1600" height="410"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_L_E" bpmnElement="L_E" isHorizontal="true"><dc:Bounds x="30" y="0" width="1570" height="260"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_L_C" bpmnElement="L_C" isHorizontal="true"><dc:Bounds x="30" y="260" width="1570" height="150"/></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_Inicio" bpmnElement="Inicio"><dc:Bounds x="132" y="47" width="36" height="36"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="85" y="87" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T1" bpmnElement="T1"><dc:Bounds x="240" y="29" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T2" bpmnElement="T2"><dc:Bounds x="390" y="29" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_G1" bpmnElement="G1" isMarkerVisible="true"><dc:Bounds x="575" y="40" width="50" height="50"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="535" y="94" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T3" bpmnElement="T3"><dc:Bounds x="690" y="29" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_C1" bpmnElement="C1"><dc:Bounds x="840" y="299" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T4" bpmnElement="T4"><dc:Bounds x="990" y="29" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_G2" bpmnElement="G2" isMarkerVisible="true"><dc:Bounds x="1175" y="40" width="50" height="50"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="1135" y="94" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_Perde" bpmnElement="Perde"><dc:Bounds x="1182" y="177" width="36" height="36"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="1135" y="217" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_T5" bpmnElement="T5"><dc:Bounds x="1290" y="29" width="120" height="72"/>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="Sh_Fim" bpmnElement="Fim"><dc:Bounds x="1482" y="47" width="36" height="36"/>
+      <bpmndi:BPMNLabel><dc:Bounds x="1435" y="87" width="130" height="30"/></bpmndi:BPMNLabel>
+    </bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="Ed_f1" bpmnElement="f1">
+      <di:waypoint x="168" y="65"/>
+      <di:waypoint x="240" y="65"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f2" bpmnElement="f2">
+      <di:waypoint x="360" y="65"/>
+      <di:waypoint x="390" y="65"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f3" bpmnElement="f3">
+      <di:waypoint x="510" y="65"/>
+      <di:waypoint x="575" y="65"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f4" bpmnElement="f4">
+      <di:waypoint x="625" y="65"/>
+      <di:waypoint x="690" y="65"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f5" bpmnElement="f5">
+      <di:waypoint x="600" y="40"/>
+      <di:waypoint x="600" y="16"/>
+      <di:waypoint x="300" y="16"/>
+      <di:waypoint x="300" y="29"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f6" bpmnElement="f6">
+      <di:waypoint x="810" y="65"/>
+      <di:waypoint x="825" y="65"/>
+      <di:waypoint x="825" y="335"/>
+      <di:waypoint x="840" y="335"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f7" bpmnElement="f7">
+      <di:waypoint x="960" y="335"/>
+      <di:waypoint x="975" y="335"/>
+      <di:waypoint x="975" y="65"/>
+      <di:waypoint x="990" y="65"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f8" bpmnElement="f8">
+      <di:waypoint x="1110" y="65"/>
+      <di:waypoint x="1175" y="65"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f9" bpmnElement="f9">
+      <di:waypoint x="1200" y="90"/>
+      <di:waypoint x="1200" y="177"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f10" bpmnElement="f10">
+      <di:waypoint x="1225" y="65"/>
+      <di:waypoint x="1290" y="65"/>
+    </bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="Ed_f11" bpmnElement="f11">
+      <di:waypoint x="1410" y="65"/>
+      <di:waypoint x="1482" y="65"/>
+    </bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</definitions>
