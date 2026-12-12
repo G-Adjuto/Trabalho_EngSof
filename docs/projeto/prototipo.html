@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protótipo de interface · EstagioHub</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1f2937; margin: 0; padding: 1.5rem; }
+    h1 { font-size: 1.2rem; }
+    .telas { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.5rem; }
+    .tela { background: #fff; border: 2px solid #94a3b8; border-radius: 10px; padding: 1rem; }
+    .tela h2 { font-size: .9rem; margin-top: 0; color: #475569; text-transform: uppercase; letter-spacing: .05em; }
+    .campo { border: 1px dashed #94a3b8; border-radius: 6px; padding: .4rem .6rem; margin: .3rem 0; color: #64748b; font-size: .85rem; }
+    .linha { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .botao { background: #1d4ed8; color: #fff; border-radius: 6px; padding: .35rem .7rem; font-size: .85rem; display: inline-block; }
+    .botao.sec { background: #fff; color: #1d4ed8; border: 1px solid #1d4ed8; }
+    .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: .5rem .7rem; margin: .4rem 0; font-size: .85rem; }
+    .kanban { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; font-size: .7rem; }
+    .col { background: #f1f5f9; border-radius: 6px; padding: .3rem; min-height: 90px; }
+    .nota { font-size: .75rem; color: #64748b; margin-top: .6rem; }
+  </style>
+</head>
+<body>
+  <h1>Protótipo de interface · EstagioHub (wireframes de média fidelidade)</h1>
+  <p class="nota">Cada tela referencia os requisitos que atende. A interface implementada está em <code>app/templates/index.html</code>.</p>
+
+  <div class="telas">
+    <section class="tela">
+      <h2>Tela 1 · Busca de vagas (RF02, RF03)</h2>
+      <div class="campo">Buscar por título, empresa ou descrição</div>
+      <div class="linha">
+        <div class="campo">Área</div><div class="campo">Cidade</div>
+        <div class="campo">Modalidade ▾</div><div class="campo">Bolsa mínima</div>
+      </div>
+      <span class="botao">Buscar</span>
+      <div class="card"><strong>Estágio em Backend · Acme Tech</strong><br>Backend · remoto · Brasília · R$ 2.000,00
+        <div style="margin-top:.4rem"><span class="botao sec">Favoritar</span> <span class="botao">Acompanhar candidatura</span></div>
+      </div>
+      <div class="card"><strong>Estágio em Dados · Beta Dados</strong><br>Dados · híbrido · Brasília · R$ 1.800,00</div>
+    </section>
+
+    <section class="tela">
+      <h2>Tela 2 · Quadro de candidaturas (RF05, RF06, RF08)</h2>
+      <div class="kanban">
+        <div class="col"><strong>interessado</strong><div class="card">Backend · Acme</div></div>
+        <div class="col"><strong>candidatado</strong></div>
+        <div class="col"><strong>entrevista</strong><div class="card">Dados · Beta</div></div>
+        <div class="col"><strong>aprovado</strong></div>
+        <div class="col"><strong>reprovado</strong></div>
+      </div>
+      <p class="nota">Cada card tem seletor de etapa e campo de anotações (RF07).</p>
+    </section>
+
+    <section class="tela">
+      <h2>Tela 3 · Cadastro de vaga (RF01)</h2>
+      <div class="campo">Título *</div>
+      <div class="campo">Empresa *</div>
+      <div class="linha"><div class="campo">Área *</div><div class="campo">Cidade *</div></div>
+      <div class="linha"><div class="campo">Modalidade * ▾</div><div class="campo">Bolsa (R$)</div></div>
+      <div class="campo" style="min-height:60px">Descrição</div>
+      <span class="botao">Salvar vaga</span>
+      <p class="nota">Campos com * são obrigatórios; erros de validação aparecem abaixo do campo.</p>
+    </section>
+  </div>
+</body>
+</html>
